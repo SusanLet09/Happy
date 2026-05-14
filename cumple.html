@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Birthday 💙</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;700;900&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --green: #00ff88;
+      --cyan: #00d4ff;
+      --yellow: #ffd700;
+      --pink: #ff6eb4;
+      --orange: #ff9f43;
+      --gray: #7a8fa6;
+      --bg: #030810;
+      --card: rgba(8,18,38,0.95);
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+
+    body {
+      background: var(--bg);
+      min-height: 100vh;
+      font-family: 'Fira Code', monospace;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    .cursor {
+      position: fixed;
+      width: 20px; height: 20px;
+      border: 2px solid var(--green);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transition: transform 0.1s;
+      mix-blend-mode: difference;
+    }
+    .cursor-dot {
+      position: fixed;
+      width: 6px; height: 6px;
+      background: var(--green);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    #matrix {
+      position: fixed;
+      inset: 0;
+      opacity: 0.07;
+      z-index: 0;
+    }
+
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+      z-index: 0;
+      animation: orbFloat 8s ease-in-out infinite;
+    }
+    .orb1 { width:400px; height:400px; background:rgba(0,255,136,0.08); top:-100px; left:-100px; }
+    .orb2 { width:300px; height:300px; background:rgba(0,212,255,0.08); bottom:-50px; right:-50px; animation-delay:-4s; }
+    .orb3 { width:200px; height:200px; background:rgba(255,110,180,0.06); top:50%; left:50%; animation-delay:-2s; }
+
+    @keyframes orbFloat {
+      0%,100% { transform: translate(0,0) scale(1); }
+      50% { transform: translate(30px,20px) scale(1.1); }
+    }
+
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      gap: 0;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 30px;
+      animation: slideDown 1s cubic-bezier(0.16,1,0.3,1) both;
+    }
+
+    @keyframes slideDown {
+      from { opacity:0; transform:translateY(-40px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+
+    .for-label {
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 16px;
+      opacity: 0.8;
+    }
+
+    .happy {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(40px, 8vw, 70px);
+      font-weight: 300;
+      color: white;
+      letter-spacing: 8px;
+    }
+
+    .birthday {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(60px, 14vw, 120px);
+      font-weight: 900;
+      line-height: 0.9;
+      position: relative;
+      display: inline-block;
+    }
+
+    .birthday span {
+      background: linear-gradient(135deg, var(--green) 0%, var(--cyan) 50%, var(--green) 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shimmer 3s linear infinite;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+
+    .birthday-sub {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(28px, 5vw, 48px);
+      font-weight: 700;
+      color: white;
+      margin-top: 8px;
+      letter-spacing: 2px;
+    }
+
+    /* ── TERMINAL — más compacto ── */
+    .terminal {
+      width: min(480px, 95vw); /* ← antes 580px, ahora más angosto */
+      background: var(--card);
+      border-radius: 16px;
+      border: 1px solid rgba(0,255,136,0.2);
+      box-shadow:
+        0 0 0 1px rgba(0,255,136,0.05),
+        0 0 40px rgba(0,255,136,0.08),
+        0 40px 80px rgba(0,0,0,0.7);
+      overflow: hidden;
+      animation: slideUp 1s 0.3s cubic-bezier(0.16,1,0.3,1) both;
+    }
+
+    @keyframes slideUp {
+      from { opacity:0; transform:translateY(60px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+
+    .term-bar {
+      background: #0d1b2e;
+      padding: 10px 16px; /* ← un poco menos de padding */
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid rgba(8, 7, 87, 0.05);
+    }
+
+    .dot { width:13px; height:13px; border-radius:50%; }
+    .dot.r { background:#ff5f57; box-shadow:0 0 6px #ff5f57; }
+    .dot.y { background:#ffbd2e; box-shadow:0 0 6px #ffbd2e; }
+    .dot.g { background:#28c840; box-shadow:0 0 6px #28c840; }
+
+    .term-title {
+      margin-left: auto;
+      font-size: 12px;
+      color: var(--gray);
+      opacity: 0.6;
+    }
+
+    /* Code area más compacto */
+    .code-area {
+      padding: 16px 20px 16px 16px; /* ← reducido de 28px */
+      position: relative;
+      border-left: 3px solid var(--green);
+    }
+
+    .code-area::before {
+      content: '';
+      position: absolute;
+      left: 3px; top: 0; bottom: 0;
+      width: 3px;
+      background: linear-gradient(to bottom, var(--green), var(--cyan), var(--green));
+      background-size: 100% 200%;
+      animation: borderGlow 3s linear infinite;
+    }
+
+    @keyframes borderGlow {
+      0% { background-position: 0% 0%; }
+      100% { background-position: 0% 200%; }
+    }
+
+    pre {
+      font-family: 'Fira Code', monospace;
+      font-size: clamp(12px, 2vw, 14px); /* ← ligeramente más pequeño */
+      line-height: 1.7; /* ← reducido de 2 */
+      white-space: pre-wrap;
+    }
+
+    .kw    { color: var(--cyan); }
+    .str   { color: var(--green); }
+    .str2  { color: var(--yellow); }
+    .sep   { color: var(--orange); }
+    .msg   { color: var(--pink); font-weight: 600; }
+    .cm    { color: var(--gray); font-style: italic; }
+    .punc  { color: rgba(255,255,255,0.4); }
+
+    /* ← COLOR MÁS CLARO para Stream y Collectors */
+    .fn    { color: #e0aaff; }
+
+    .cursor-blink {
+      display: inline-block;
+      width: 10px; height: 18px;
+      background: var(--green);
+      margin-left: 2px;
+      animation: blink 1s step-end infinite;
+      vertical-align: middle;
+    }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+    .output {
+      background: rgba(0,255,136,0.03);
+      border-top: 1px solid rgba(0,255,136,0.1);
+      padding: 12px 20px; /* ← reducido */
+      font-size: 13px;
+      color: var(--gray);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .output-label {
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    .output-text {
+      color: white;
+      white-space: normal;
+      line-height: 1.7;
+      opacity: 0;
+      animation: fadeInOut 1s 2.5s forwards;
+    }
+
+    @keyframes fadeInOut {
+      to { opacity: 1; }
+    }
+
+    /* ── CARDS ROW ── */
+    .cards-row {
+      display: flex;
+      gap: 12px;
+      width: min(480px, 95vw); /* ← mismo ancho que el terminal */
+      margin-top: 16px;
+      animation: slideUp 1s 0.6s cubic-bezier(0.16,1,0.3,1) both;
+    }
+
+    .mini-card {
+      flex: 1;
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 12px;
+      padding: 14px 10px;
+      text-align: center;
+      transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+      cursor: default;
+    }
+
+    .mini-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(0,255,136,0.3);
+      box-shadow: 0 8px 30px rgba(0,255,136,0.1);
+    }
+
+    .mini-card .icon { font-size: 24px; margin-bottom: 4px; }
+    .mini-card .label {
+      font-size: 10px;
+      letter-spacing: 1px;
+      color: var(--gray);
+      margin-bottom: 4px;
+      font-style: italic;
+    }
+    .mini-card .value {
+      font-size: 10px;
+      color: white;
+      font-weight: 500;
+      line-height: 1.5;
+    }
+
+    .footer-msg {
+      margin-top: 20px;
+      text-align: center;
+      animation: slideUp 1s 0.9s cubic-bezier(0.16,1,0.3,1) both;
+    }
+
+    .footer-msg p {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(13px, 2.5vw, 15px);
+      color: var(--gray);
+      line-height: 1.8;
+      max-width: 480px;
+    }
+
+    .footer-msg p span { color: white; }
+
+    .compiled {
+      margin-top: 12px;
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(0,255,136,0.4);
+    }
+
+    .balloon {
+      position: fixed;
+      bottom: -160px;
+      pointer-events: none;
+      z-index: 2;
+      animation: balloonRise linear infinite;
+    }
+
+    .balloon svg {
+      animation: balloonSway ease-in-out infinite alternate;
+      filter: drop-shadow(0 4px 12px rgba(0,0,0,0.4));
+    }
+
+    @keyframes balloonRise {
+      0%   { transform: translateY(0);    opacity: 0; }
+      5%   { opacity: 1; }
+      90%  { opacity: 1; }
+      100% { transform: translateY(-110vh); opacity: 0; }
+    }
+
+    @keyframes balloonSway {
+      from { transform: rotate(-8deg) translateX(-6px); }
+      to   { transform: rotate(8deg)  translateX(6px);  }
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg, transparent, transparent 3px,
+        rgba(0,0,0,0.02) 3px, rgba(0,0,0,0.02) 4px
+      );
+      pointer-events: none;
+      z-index: 9998;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="balloons"></div>
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+  <canvas id="matrix"></canvas>
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+
+  <div class="wrapper">
+
+    <div class="header">
+      <div class="for-label">✦ &nbsp; I love you &nbsp; ✦</div>
+      <div class="happy">¡Feliz</div>
+      <div class="birthday"><span>Cumpleaños!</span></div>
+      <div class="birthday-sub">Mi amor 🎂</div>
+    </div>
+
+    <div class="terminal">
+      <div class="term-bar">
+        <div class="dot r"></div>
+        <div class="dot y"></div>
+        <div class="dot g"></div>
+        <div class="term-title">bebito.java — cumple.exe</div>
+      </div>
+
+      <div class="code-area">
+        <pre>
+<span class="kw">return</span> <span class="fn">Stream</span>.<span class="fn">of</span><span class="punc">(</span>
+    <span class="str">"tu inteligencia"</span><span class="punc">,</span>
+    <span class="str">"tu paciencia"</span><span class="punc">,</span>
+    <span class="str">"tu pasión"</span>
+<span class="punc">)</span>.<span class="fn">collect</span><span class="punc">(</span>
+    <span class="fn">Collectors</span>.<span class="fn">joining</span><span class="punc">(</span>
+        <span class="sep">" y "</span><span class="punc">,</span>
+        <span class="str2">"Admiro tanto "</span><span class="punc">,</span>
+        <span class="msg">""</span>
+    <span class="punc">)</span>
+<span class="punc">);</span>
+<span class="cm">// ¡Feliz cumpleaños mi amor! 🎂💙</span><span class="cursor-blink"></span>
+        </pre>
+      </div>
+
+      <div class="output">
+        <span class="output-label">▶ Output:</span>
+        <span class="output-text">Admiro tanto tu inteligencia, tu paciencia y tu pasión. ¡Feliz cumpleaños mi amor! 🎂💙</span>
+      </div>
+    </div>
+
+    <div class="cards-row">
+      <div class="mini-card">
+        <div class="icon">🚀</div>
+       
+        <div class="value">"Nunca dejes de creer en ti"</div>
+      </div>
+      <div class="mini-card">
+        <div class="icon">💙</div>
+        
+        <div class="value">"Tu esfuerzo me inspira cada día"</div>
+      </div>
+      <div class="mini-card">
+        <div class="icon">⭐</div>
+        
+        <div class="value">"Eres capaz de todo lo que te propongas"</div>
+      </div>
+    </div>
+
+    <div class="footer-msg">
+      <p>
+        La pasión que pones en todo lo que haces<br/>
+        me inspira cada día. <span>¡Feliz cumpleaños mi amor!</span> 🎂
+      </p>
+      <div class="compiled">Valid coupons ❤️ &nbsp;|&nbsp; You choose the plan 💙</div>
+    </div>
+
+  </div>
+
+  <script>
+    const cursor = document.getElementById('cursor');
+    const dot = document.getElementById('cursorDot');
+    document.addEventListener('mousemove', e => {
+      cursor.style.left = e.clientX - 10 + 'px';
+      cursor.style.top  = e.clientY - 10 + 'px';
+      dot.style.left    = e.clientX - 3 + 'px';
+      dot.style.top     = e.clientY - 3 + 'px';
+    });
+
+    const balloonColors = [
+      ['#ff6eb4','#ff3d96'],
+      ['#00ff88','#00c96e'],
+      ['#00d4ff','#0099cc'],
+      ['#ffd700','#ffaa00'],
+      ['#ff9f43','#ff6b00'],
+      ['#e0aaff','#9b59b6'],
+    ];
+
+    function createBalloon() {
+      const container = document.getElementById('balloons');
+      const [fill, shade] = balloonColors[Math.floor(Math.random() * balloonColors.length)];
+      const size = Math.random() * 40 + 50;
+      const left = Math.random() * 100;
+      const duration = Math.random() * 8 + 10;
+      const delay = Math.random() * 4;
+      const swayDuration = Math.random() * 2 + 2;
+
+      const div = document.createElement('div');
+      div.classList.add('balloon');
+      div.style.left = left + 'vw';
+      div.style.animationDuration = duration + 's';
+      div.style.animationDelay = delay + 's';
+
+      div.innerHTML = `
+        <svg width="${size}" height="${size * 1.3}" viewBox="0 0 100 130" fill="none"
+             style="animation-duration:${swayDuration}s">
+          <ellipse cx="50" cy="48" rx="44" ry="48" fill="${fill}" opacity="0.92"/>
+          <ellipse cx="35" cy="28" rx="12" ry="16" fill="white" opacity="0.25"/>
+          <path d="M50 96 Q48 102 50 106 Q52 102 50 96Z" fill="${shade}"/>
+          <path d="M50 106 Q44 118 50 130" stroke="${shade}" stroke-width="1.5" fill="none" stroke-dasharray="3,2"/>
+        </svg>
+      `;
+
+      container.appendChild(div);
+      setTimeout(() => div.remove(), (duration + delay) * 1000);
+    }
+
+    createBalloon(); createBalloon(); createBalloon();
+    setInterval(createBalloon, 2000);
+
+    const canvas = document.getElementById('matrix');
+    const ctx = canvas.getContext('2d');
+    canvas.width  = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const chars = 'アイウエオカキクケコStream.of()collect joining return class void int String💙❤️{}[]();';
+    const cols  = Math.floor(canvas.width / 20);
+    const drops = Array(cols).fill(1);
+
+    function drawMatrix() {
+      ctx.fillStyle = 'rgba(3,8,16,0.05)';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = '#00ff88';
+      ctx.font = '14px Fira Code';
+      drops.forEach((y, i) => {
+        const ch = chars[Math.floor(Math.random() * chars.length)];
+        ctx.fillText(ch, i * 20, y * 20);
+        if (y * 20 > canvas.height && Math.random() > 0.975) drops[i] = 0;
+        drops[i]++;
+      });
+    }
+    setInterval(drawMatrix, 50);
+
+    window.addEventListener('resize', () => {
+      canvas.width  = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+  </script>
+
+</body>
+</html>
